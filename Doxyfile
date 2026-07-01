@@ -1,0 +1,48 @@
+PROJECT_NAME           = "MCP_SDK_AutoIt"
+PROJECT_NUMBER         = "1.1.0"
+OUTPUT_DIRECTORY       = "docs/doxygen"
+CREATE_SUBDIRS         = NO
+ALLOW_UNICODE_NAMES    = YES
+OUTPUT_LANGUAGE        = English
+BRIEF_MEMBER_DESC      = YES
+REPEAT_BRIEF           = YES
+ALWAYS_DETAILED_SEC    = NO
+JAVADOC_AUTOBRIEF      = YES
+MULTILINE_CPP_IS_BRIEF = NO
+TAB_SIZE               = 4
+OPTIMIZE_OUTPUT_FOR_C  = YES
+MARKDOWN_SUPPORT       = YES
+SUBGROUPING            = YES
+
+# Input files
+INPUT                  = src README.md docs/inspector/index.md docs/inspector/reference.md docs/inspector/tutorial.md
+FILE_PATTERNS          = *.au3 *.md
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = *_safetybackup.au3
+
+# Mapping AutoIt files to C++ so Doxygen parses them
+EXTENSION_MAPPING      = au3=C++
+FILTER_PATTERNS        =
+
+# Extraction configuration
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+
+# Warnings configuration
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+
+# HTML Output
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+
+# LaTeX / PDF Output (Disabled for speed/simplicity)
+GENERATE_LATEX         = NO
+
+# Main Page and local browsing compatibility
+USE_MDFILE_AS_MAINPAGE = README.md
+GENERATE_TREEVIEW      = NO
+HTML_DYNAMIC_MENUS     = NO

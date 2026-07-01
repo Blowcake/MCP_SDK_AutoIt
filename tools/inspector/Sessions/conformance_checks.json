@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "kind": "inspector_automation_recipe",
+  "session_id": "session_conformance_checks",
+  "name": "conformance_checks",
+  "description": "Model Context Protocol full conformance unit tests",
+  "created_at": "2026-06-28T10:00:00Z",
+  "steps": [
+    {
+      "uuid": "step_0001",
+      "name": "Initialize Handshake",
+      "type": "initialize",
+      "target": "",
+      "description": "Performs initial protocol handshake and capabilities exchange",
+      "params": {},
+      "assert": {
+        "status": "success"
+      }
+    },
+    {
+      "uuid": "step_0002",
+      "name": "Ping Connection",
+      "type": "ping",
+      "target": "",
+      "description": "Verifies server is alive and responding to standard ping requests",
+      "params": {},
+      "assert": {
+        "status": "success"
+      }
+    },
+    {
+      "uuid": "step_0003",
+      "name": "List Tools",
+      "type": "tools/list",
+      "target": "",
+      "description": "Requests the list of tools exposed by the server",
+      "params": {},
+      "assert": {
+        "status": "success",
+        "has_key": "tools"
+      }
+    },
+    {
+      "uuid": "step_0004",
+      "name": "Call Simple Text Tool",
+      "type": "tools/call",
+      "target": "test_simple_text",
+      "description": "Executes a basic tool call expecting a simple text content response",
+      "params": {},
+      "assert": {
+        "status": "success"
+      }
+    },
+    {
+      "uuid": "step_0005",
+      "name": "Call Error Handling Tool",
+      "type": "tools/call",
+      "target": "test_error_handling",
+      "description": "Executes a tool call expecting a graceful error payload back",
+      "params": {},
+      "assert": {
+        "status": "error"
+      }
+    },
+    {
+      "uuid": "step_0006",
+      "name": "List Resources",
+      "type": "resources/list",
+      "target": "",
+      "description": "Requests the list of static resources exposed by the server",
+      "params": {},
+      "assert": {
+        "status": "success",
+        "has_key": "resources"
+      }
+    },
+    {
+      "uuid": "step_0007",
+      "name": "Read Static Text Resource",
+      "type": "resources/read",
+      "target": "test://static-text",
+      "description": "Reads a static text resource and verifies output matches expected type",
+      "params": {},
+      "assert": {
+        "status": "success"
+      }
+    },
+    {
+      "uuid": "step_0008",
+      "name": "List Prompts",
+      "type": "prompts/list",
+      "target": "",
+      "description": "Requests the list of prompts exposed by the server",
+      "params": {},
+      "assert": {
+        "status": "success",
+        "has_key": "prompts"
+      }
+    },
+    {
+      "uuid": "step_0009",
+      "name": "Get Simple Prompt",
+      "type": "prompts/get",
+      "target": "test_simple_prompt",
+      "description": "Retrieves the default simple prompt template",
+      "params": {},
+      "assert": {
+        "status": "success"
+      }
+    }
+  ]
+}

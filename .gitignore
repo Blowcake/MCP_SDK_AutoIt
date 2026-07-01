@@ -1,0 +1,51 @@
+# AutoIt MCP SDK Git Ignore
+
+# Build binaries and executables
+/bin/
+/dist/
+*.exe
+*.a3x
+
+# Log files
+*.log
+/logs/
+/Logs/
+temp_stdout.log
+temp_stderr.log
+build_stdout.log
+build_stderr.log
+
+# Doxygen generated docs
+/docs/doxygen/
+html/
+latex/
+
+# Private local documentation not intended for GitHub or release packages
+/docs_internal/
+
+# Local workspace state
+/.agents/
+/.tmp/
+/scratch/
+
+# Local safety backups
+*_safetybackup.*
+
+# Generated test observations
+Tests/test_mcp_auth_observations*.json
+mcp_auth_observations*.json
+
+# Local task and walkthrough logs
+/task.md
+/walkthrough.md
+
+# Local audit/status drafts not intended for release
+/MCP_SDK_AutoIt_Code_Review.md
+/MCP_SDK_Comparison_And_Status_Report.md
+/OFFICIAL_TIER1_READINESS_AUDIT.md
+/server_scenarios.txt
+/runner_version.txt
+
+# Root-level transient build output
+/out.log
+/build*.log
