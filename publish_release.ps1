@@ -115,7 +115,8 @@ foreach ($asset in $assets) {
     $uploadUri = "https://uploads.github.com/repos/$Owner/$Repo/releases/$($release.id)/assets?name=$encodedName"
     $contentType = if ($asset.Extension -eq ".zip") { "application/zip" } else { "text/plain" }
 
-    Invoke-RestMethod -Method Post -Uri $uploadUri -Headers $headers -ContentType $contentType -InFile $asset.FullName | Out-Null
+    $bytes = [System.IO.File]::ReadAllBytes($asset.FullName)
+    Invoke-RestMethod -Method Post -Uri $uploadUri -Headers $headers -ContentType $contentType -Body $bytes | Out-Null
     Write-Host "Uploaded asset $($asset.Name)." -ForegroundColor Green
 }
 
