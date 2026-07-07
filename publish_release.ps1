@@ -57,7 +57,12 @@ $headers = @{
 }
 
 $releaseBody = @"
-Initial public release of the AutoIt MCP SDK.
+AutoIt MCP SDK v1.2.0 release.
+
+This release introduces native Windows Computer Use capabilities and advanced au3Mythos compiler diagnostics:
+
+- **Windows Computer Use**: Support for control DOM hierarchy scanning (`inspect_window`) and UI interaction callbacks (`manage_ui`), allowing SOTA LLMs to drive automation on Windows.
+- **au3Mythos Diagnostics**: Integration of au3Mythos JSON validation output with plain text fallback, alongside statement line translation (`au3check_lookup_line`).
 
 Assets:
 - Source package
