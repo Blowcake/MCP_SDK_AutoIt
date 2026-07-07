@@ -8,6 +8,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# Force TLS 1.2 protocol for GitHub API requests on systems where TLS 1.2 is not the default
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
+
 $projectRoot = $PSScriptRoot
 $projectJsonPath = Join-Path $projectRoot "project.json"
 
