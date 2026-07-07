@@ -1,7 +1,7 @@
 {
     "project_name":  "MCP_SDK_AutoIt",
     "description":  "Model Context Protocol (MCP) SDK UDF package for AutoIt, featuring a client host, server host, JSON-RPC protocol parser, stdio and SSE transport mechanisms, LLM tools bridge, parameter schemas validation, and Doxygen documentation compiler integration.",
-    "version":  "1.1.0",
+    "version":  "1.2.0",
     "entrypoint":  "src\\Include\\MCP-Core.au3",
     "static_output_name":  true
 }

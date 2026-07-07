@@ -37,7 +37,7 @@ If @error Then
     Exit 1
 EndIf
 
-Local $bAu3Check = False, $bAut2Exe = False, $bAutoIt3 = False, $bWatchdog = False
+Local $bAu3Check = False, $bAut2Exe = False, $bAutoIt3 = False, $bWatchdog = False, $bLookupLine = False, $bInspectWin = False, $bManageUI = False
 For $i = 0 To UBound($aTools) - 1
     Local $mTool = $aTools[$i]
     Local $sName = IsMap($mTool) ? $mTool["name"] : $mTool.Item("name")
@@ -45,9 +45,12 @@ For $i = 0 To UBound($aTools) - 1
     If $sName == "aut2exe" Then $bAut2Exe = True
     If $sName == "autoit3" Then $bAutoIt3 = True
     If $sName == "watchdog_status" Then $bWatchdog = True
+    If $sName == "au3check_lookup_line" Then $bLookupLine = True
+    If $sName == "inspect_window" Then $bInspectWin = True
+    If $sName == "manage_ui" Then $bManageUI = True
 Next
 
-If Not ($bAu3Check And $bAut2Exe And $bAutoIt3 And $bWatchdog) Then
+If Not ($bAu3Check And $bAut2Exe And $bAutoIt3 And $bWatchdog And $bLookupLine And $bInspectWin And $bManageUI) Then
     ConsoleWrite("FAIL: tools/list does not contain all expected toolchain tools." & @CRLF)
     _MCP_Client_Close($mSession)
     Exit 1
@@ -105,7 +108,7 @@ ElseIf $bIsErrResult Then
     __CleanTemp($sCleanScript, $sErrorScript, $sTargetExe)
     _MCP_Client_Close($mSession)
     Exit 1
-ElseIf Not StringInStr($sOutputText, "0 error(s)") Then
+ElseIf Not StringInStr($sOutputText, '"errors":0') Then
     ConsoleWrite("FAIL: au3check reported syntax errors on clean script: " & $sOutputText & @CRLF)
     __CleanTemp($sCleanScript, $sErrorScript, $sTargetExe)
     _MCP_Client_Close($mSession)
@@ -123,7 +126,7 @@ $bIsErrResult = __IsResultError($vRes)
 
 If $bIsErrResult And StringInStr($sOutputText, "not found") Then
     ConsoleWrite("SKIP: au3check Error Script (Au3Check.exe not found)" & @CRLF)
-ElseIf Not StringInStr($sOutputText, "error:") Then
+ElseIf Not StringInStr($sOutputText, '"type":"error"') Then
     ConsoleWrite("FAIL: au3check failed to report syntax errors on invalid script. Output: " & $sOutputText & @CRLF)
     __CleanTemp($sCleanScript, $sErrorScript, $sTargetExe)
     _MCP_Client_Close($mSession)
@@ -177,6 +180,68 @@ ElseIf Not FileExists($sTargetExe) Then
     Exit 1
 Else
     ConsoleWrite("PASS: aut2exe Compilation Test" & @CRLF)
+EndIf
+
+; 8a. TEST: au3check_lookup_line
+Local $mLookupArgs[]
+$mLookupArgs["path"] = $sCleanScript
+$mLookupArgs["line"] = 1
+$mLookupArgs["compiled"] = True
+$vRes = _MCP_Client_CallTool($mSession, "au3check_lookup_line", $mLookupArgs)
+Local $sLookupOut = __GetTextFromResult($vRes)
+If Not (StringInStr($sLookupOut, '"line":') Or StringInStr($sLookupOut, "requires the au3Mythos wrapper")) Then
+    ConsoleWrite("FAIL: au3check_lookup_line failed. Got: " & $sLookupOut & @CRLF)
+    __CleanTemp($sCleanScript, $sErrorScript, $sTargetExe)
+    _MCP_Client_Close($mSession)
+    Exit 1
+Else
+    ConsoleWrite("PASS: au3check_lookup_line Test" & @CRLF)
+EndIf
+
+; 8b. TEST: inspect_window
+Local $mInspectArgs[]
+$mInspectArgs["action"] = "list_windows"
+$vRes = _MCP_Client_CallTool($mSession, "inspect_window", $mInspectArgs)
+Local $sInspectOut = __GetTextFromResult($vRes)
+If Not StringInStr($sInspectOut, '"windows":') Then
+    ConsoleWrite("FAIL: inspect_window list_windows failed. Got: " & $sInspectOut & @CRLF)
+    __CleanTemp($sCleanScript, $sErrorScript, $sTargetExe)
+    _MCP_Client_Close($mSession)
+    Exit 1
+Else
+    ConsoleWrite("PASS: inspect_window list_windows Test" & @CRLF)
+EndIf
+
+; 8c. TEST: manage_ui (find_windows)
+Local $mUIArgs[]
+$mUIArgs["action"] = "find_windows"
+$mUIArgs["title_pattern"] = "*"
+$vRes = _MCP_Client_CallTool($mSession, "manage_ui", $mUIArgs)
+Local $sUIOut = __GetTextFromResult($vRes)
+If Not StringInStr($sUIOut, '"windows":') Then
+    ConsoleWrite("FAIL: manage_ui find_windows failed. Got: " & $sUIOut & @CRLF)
+    __CleanTemp($sCleanScript, $sErrorScript, $sTargetExe)
+    _MCP_Client_Close($mSession)
+    Exit 1
+Else
+    ConsoleWrite("PASS: manage_ui find_windows Test" & @CRLF)
+EndIf
+
+; 8d. TEST: manage_ui (capture_screenshot path traversal block)
+Local $mUIScreenArgs[]
+$mUIScreenArgs["action"] = "capture_screenshot"
+$mUIScreenArgs["window"] = "dummy"
+$mUIScreenArgs["path"] = @ScriptDir & "\..\malicious_screenshot.png"
+$vRes = _MCP_Client_CallTool($mSession, "manage_ui", $mUIScreenArgs)
+Local $sUIScreenOut = __GetTextFromResult($vRes)
+Local $bUIScreenErr = __IsResultError($vRes)
+If Not $bUIScreenErr Then
+    ConsoleWrite("FAIL: manage_ui allowed capture_screenshot outside allowed root directory. Output: " & $sUIScreenOut & @CRLF)
+    __CleanTemp($sCleanScript, $sErrorScript, $sTargetExe)
+    _MCP_Client_Close($mSession)
+    Exit 1
+Else
+    ConsoleWrite("PASS: manage_ui capture_screenshot Path Traversal Block Test" & @CRLF)
 EndIf
 
 ; 9. TEST: Path Traversal script_path outside root

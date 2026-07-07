@@ -11,7 +11,7 @@
 Global Const $MCP_PROTOCOL_VERSION_LATEST = "2025-11-25"
 Global Const $MCP_PROTOCOL_VERSION_FALLBACK = "2024-11-05"
 Global $g_aMCP_SupportedVersions[3] = ["2025-11-25", "2025-06-18", "2024-11-05"]
-Global Const $MCP_SDK_VERSION = "1.1.0" ; @SYNC_VERSION@
+Global Const $MCP_SDK_VERSION = "1.2.0" ; @SYNC_VERSION@
 
 ; Lifecycle States
 Global Const $MCP_STATE_CREATED      = 0

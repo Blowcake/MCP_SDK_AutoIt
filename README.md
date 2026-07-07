@@ -4,6 +4,13 @@ The **AutoIt MCP SDK** is a self-contained AutoIt implementation of the Model Co
 
 The SDK targets the stable protocol version `2025-11-25` and keeps compatibility paths for older negotiated protocol versions where implemented by the client layer.
 
+### 📢 Major Update (v1.2.0)
+Version `1.2.0` introduces native **Windows Computer Use** automation and **Advanced au3Mythos syntax checking/diagnostics**:
+* **Computer Use**: The reference server now supports inspecting control hierarchies (DOM-like DOM tree format) and window interaction callbacks (`inspect_window`, `manage_ui`), allowing state-of-the-art LLMs to automate tasks directly on Windows.
+* **au3Mythos Diagnostics & Translation**: Integrates deep JSON diagnostics for compilation and syntax checking, alongside `au3check_lookup_line` to instantly trace preprocessed runtime statement lines back to original code snippets.
+
+---
+
 ## Quick Start
 
 Build and validate the project from the repository root:
@@ -133,7 +140,7 @@ The repository includes practical MCP servers under `servers\`.
 | --- | --- | --- |
 | Everything | `servers\everything` | Full capability demo with tools, resources, prompts, notifications, sampling, elicitation, and conformance assets. |
 | Filesystem | `servers\filesystem` | Root-restricted filesystem server with read-only mode. |
-| AutoIt | `servers\autoit` | AutoIt toolchain wrapper for Au3Check, Aut2Exe, AutoIt3, and watchdog status. |
+| AutoIt | `servers\autoit` | AutoIt toolchain & automation wrapper for Au3Check, Aut2Exe, AutoIt3, inspect_window, manage_ui, and watchdog status. |
 
 These servers are compiled by `build.ps1` and are used by the Inspector tutorial and integration tests.
 
@@ -260,7 +267,6 @@ See:
 
 ```text
 docs\CONFORMANCE_TESTING.md
-docs\CONFORMANCE_TESTING_GUIDE.md
 ```
 
 ### Test Manual Bearer Auth
